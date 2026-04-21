@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | AetherClean Technology</title>
+    <meta name="description" content="Learn about AetherClean's mission to revolutionize air purification through advanced nanotechnology.">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 0 80px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, transparent 50%, rgba(0, 212, 255, 0.05) 100%);
+        }
+        
+        .about-hero-content {
+            text-align: center;
+            max-width: 800px;
+        }
+        
+        .about-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .about-hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Mission & Vision */
+        .mission-section {
+            padding: 80px 0;
+        }
+        
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .mission-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-glow);
+        }
+        
+        .mission-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            color: var(--accent-cyan);
+        }
+        
+        .mission-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        
+        .vision-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+        
+        .vision-globe {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.3) 0%, rgba(0, 102, 255, 0.1) 50%, transparent 70%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: rotate 20s linear infinite;
+        }
+        
+        .vision-globe::before {
+            content: '🌍';
+            font-size: 6rem;
+            filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.5));
+            animation: counter-rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes counter-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .mission-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .mission-card {
+                padding: 32px;
+            }
+            
+            .vision-globe {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .vision-globe::before {
+                font-size: 4rem;
+            }
+        }
+        
+        /* Timeline */
+        .timeline-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, var(--primary-bg) 0%, rgba(0, 102, 255, 0.03) 50%, var(--primary-bg) 100%);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 60px;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+        
+        .timeline-content {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 350px;
+            margin: 0 30px;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+        
+        .timeline-content:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -40px;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -40px;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-year {
+            font-size: 0.875rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-content h4 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        
+        .timeline-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-right: 0;
+                padding-left: 50px;
+            }
+            
+            .timeline-content {
+                margin: 0;
+                max-width: 100%;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -35px;
+                right: auto;
+            }
+        }
+        
+        /* Values */
+        .values-section {
+            padding: 80px 0;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 40px 32px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: var(--transition-smooth);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+        
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .value-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        
+        .value-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .value-card {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="icons/logo.png.png" alt="AetherClean">
+                <span>AetherClean</span>
+            </a>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="purehalo.html">PureHalo</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content fade-in">
+                <h1>Our Story</h1>
+                <p>We are pioneers in atmospheric science, dedicated to creating a world where clean air is accessible to everyone, everywhere.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="section mission-section">
+        <div class="container">
+            <div class="mission-grid">
+                <div class="mission-card fade-in">
+                    <h3>Our Mission</h3>
+                    <p>To revolutionize air quality through advanced nanotechnology, creating sustainable solutions that protect human health and the environment. We believe everyone deserves to breathe clean, pure air—whether at home, at work, or in our cities.</p>
+                </div>
+                <div class="vision-visual fade-in">
+                    <div class="vision-globe"></div>
+                </div>
+                <div class="mission-card fade-in">
+                    <h3>Our Vision</h3>
+                    <p>A future where air pollution is a problem of the past. Where cities glow with purity, not smog. Where children grow up knowing only clean skies. We are building that future, one nanocloud at a time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section timeline-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Journey</h2>
+                <p>From a garage laboratory to global air purification leader</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018</div>
+                        <h4>The Beginning</h4>
+                        <p>Founded by Dr. Elena Vasquez and Dr. Marcus Chen with a breakthrough nanocloud prototype.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2019</div>
+                        <h4>First Patent</h4>
+                        <p>Secured core nanotechnology patents and received $5M in seed funding.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h4>COVID Response</h4>
+                        <p>Deployed emergency air purification systems to 15 hospitals during the pandemic.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2022</div>
+                        <h4>PUREHALO Launch</h4>
+                        <p>Released our flagship consumer product, reaching 100,000 homes in first year.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <h4>Global Expansion</h4>
+                        <p>Operating in 50+ cities worldwide, with industrial solutions deployed across 3 continents.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <h4>The Future</h4>
+                        <p>Launching CityPure initiative to purify entire metropolitan areas. The sky is no longer the limit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="section values-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide every decision we make</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card fade-in">
+                    <span class="value-icon">🔬</span>
+                    <h4>Innovation First</h4>
+                    <p>We push the boundaries of science to create solutions that seemed impossible yesterday.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <span class="value-icon">🌱</span>
+                    <h4>Sustainability</h4>
+                    <p>Every product we create must help heal the planet, not harm it further.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <span class="value-icon">🤝</span>
+                    <h4>Global Access</h4>
+                    <p>Clean air is a human right. We work to make our technology accessible to all communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="icons/logo.png.png" alt="AetherClean" style="width: 44px; height: 44px;">
+                        <span>AetherClean</span>
+                    </a>
+                    <p>Pioneering the future of air purification technology. Creating cleaner, healthier environments for everyone.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>System</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="purehalo.html">PUREHALO</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Protocol</h4>
+                    <ul>
+                        <li><a href="purehalo.html">Specifications</a></li>
+                        <li><a href="purehalo.html#how-it-works">How It Works</a></li>
+                        <li><a href="contact.html">Request Access</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Help Center</a></li>
+                        <li><a href="contact.html">Technical Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AetherClean Technology. All rights reserved. | The System Has Been Awakened.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

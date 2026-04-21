@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUREHALO | The Ultimate Air Purification System</title>
+    <meta name="description" content="PUREHALO - Revolutionary nanocloud air purification technology. Experience the future of clean air.">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Solo Leveling Theme - Home Page */
+        .hero-purehalo {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-purehalo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('icons/nano-drone.png') center/contain no-repeat;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: slow-float 20s ease-in-out infinite;
+        }
+        
+        @keyframes slow-float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.02); }
+        }
+        
+        .hero-content-pure {
+            text-align: center;
+            max-width: 900px;
+            z-index: 1;
+        }
+        
+        .rank-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 4px;
+            margin-bottom: 32px;
+        }
+        
+        .rank-display .rank-icon {
+            font-size: 1.5rem;
+        }
+        
+        .rank-display .rank-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-gold);
+        }
+        
+        .hero-content-pure h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            color: var(--accent-cyan);
+            margin-bottom: 24px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+        
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        .hero-stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-stat {
+            text-align: center;
+        }
+        
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            display: block;
+        }
+        
+        .hero-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* System Interface Cards */
+        .system-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--primary-bg) 0%, rgba(0, 128, 255, 0.03) 50%, var(--primary-bg) 100%);
+        }
+        
+        .system-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .system-card {
+            background: var(--card-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 4px;
+            padding: 40px 32px;
+            position: relative;
+            transition: var(--transition-smooth);
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+        }
+        
+        .system-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-glow);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+        
+        .system-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.15);
+        }
+        
+        .system-card:hover::before {
+            opacity: 1;
+        }
+        
+        .system-card-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 2rem;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+        }
+        
+        .system-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .system-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .stat-bar-container {
+            margin-top: 20px;
+        }
+        
+        .stat-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        
+        .stat-bar-value {
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+        
+        /* Product Showcase Section */
+        .product-showcase-section {
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-showcase-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 60%);
+            animation: pulse-slow 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        .purehalo-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .purehalo-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+        }
+        
+        .purehalo-image-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .purehalo-image-container img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 60px rgba(0, 212, 255, 0.4));
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .purehalo-aura {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, rgba(99, 102, 241, 0.1) 40%, transparent 70%);
+            animation: aura-pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes aura-pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+        
+        .purehalo-info h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .purehalo-info .rank-badge {
+            margin-bottom: 20px;
+        }
+        
+        .purehalo-info p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+        
+        .purehalo-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+        }
+        
+        .spec-icon {
+            font-size: 1.5rem;
+        }
+        
+        .spec-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .spec-value {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            display: block;
+        }
+        
+        /* CTA Section */
+        .awakening-section {
+            padding: 140px 0;
+            text-align: center;
+            background: linear-gradient(180deg, var(--primary-bg) 0%, rgba(0, 212, 255, 0.05) 50%, var(--primary-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .awakening-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        
+        .awakening-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .awakening-content h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .awakening-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        @media (max-width: 968px) {
+            .system-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .purehalo-showcase {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .purehalo-visual {
+                order: -1;
+                min-height: 350px;
+            }
+            
+            .hero-stats-row {
+                gap: 24px;
+            }
+        }
+        
+        /* Star Showcase Section */
+        .star-showcase {
+            padding: 120px 0 140px;
+            background: linear-gradient(180deg, var(--primary-bg) 0%, rgba(0, 128, 255, 0.08) 30%, rgba(0, 212, 255, 0.05) 50%, rgba(0, 128, 255, 0.08) 70%, var(--primary-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .star-showcase::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1000px;
+            height: 1000px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, rgba(0, 128, 255, 0.05) 30%, transparent 60%);
+            animation: star-pulse 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes star-pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+        
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .showcase-header h2 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin: 20px 0 12px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #fff 0%, #00d4ff 30%, #0080ff 60%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 80px rgba(0, 212, 255, 0.4);
+        }
+        
+        .showcase-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-weight: 600;
+        }
+        
+        /* Showcase Stage */
+        .showcase-stage {
+            position: relative;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        
+        /* Orbital Rings */
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .ring-1 {
+            width: 500px;
+            height: 500px;
+            animation: orbit-rotate 20s linear infinite;
+            border-color: rgba(0, 212, 255, 0.15);
+            border-style: dashed;
+        }
+        
+        .ring-2 {
+            width: 650px;
+            height: 650px;
+            animation: orbit-rotate 30s linear infinite reverse;
+            border-color: rgba(99, 102, 241, 0.12);
+        }
+        
+        .ring-3 {
+            width: 800px;
+            height: 800px;
+            animation: orbit-rotate 40s linear infinite;
+            border-color: rgba(0, 128, 255, 0.1);
+            border-style: dotted;
+        }
+        
+        @keyframes orbit-rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        /* Particles */
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+            animation: particle-float 8s ease-in-out infinite;
+        }
+        
+        .p1 { top: 20%; left: 15%; animation-delay: 0s; }
+        .p2 { top: 30%; right: 20%; animation-delay: 1s; }
+        .p3 { top: 60%; left: 10%; animation-delay: 2s; }
+        .p4 { top: 70%; right: 15%; animation-delay: 3s; }
+        .p5 { top: 40%; left: 5%; animation-delay: 4s; }
+        .p6 { top: 50%; right: 8%; animation-delay: 5s; }
+        .p7 { top: 25%; left: 25%; animation-delay: 6s; }
+        .p8 { top: 65%; right: 25%; animation-delay: 7s; }
+        
+        @keyframes particle-float {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+            50% { transform: translateY(-30px) scale(1.2); opacity: 1; }
+        }
+        
+        /* Star Product */
+        .star-product {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .product-halo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.3) 0%, rgba(0, 128, 255, 0.15) 30%, rgba(99, 102, 241, 0.08) 50%, transparent 70%);
+            animation: halo-breathe 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        .product-glow-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.4) 0%, rgba(0, 128, 255, 0.2) 40%, transparent 70%);
+            filter: blur(40px);
+            animation: core-pulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes halo-breathe {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+        
+        @keyframes core-pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+        
+        .nano-drone-star {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 60px rgba(0, 212, 255, 0.5)) drop-shadow(0 0 120px rgba(0, 128, 255, 0.3));
+            animation: star-float 6s ease-in-out infinite, star-glow 4s ease-in-out infinite;
+        }
+        
+        @keyframes star-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(1deg); }
+            50% { transform: translateY(-25px) rotate(0deg); }
+            75% { transform: translateY(-15px) rotate(-1deg); }
+        }
+        
+        @keyframes star-glow {
+            0%, 100% { filter: drop-shadow(0 0 60px rgba(0, 212, 255, 0.5)) drop-shadow(0 0 120px rgba(0, 128, 255, 0.3)); }
+            50% { filter: drop-shadow(0 0 80px rgba(0, 212, 255, 0.8)) drop-shadow(0 0 160px rgba(0, 128, 255, 0.5)); }
+        }
+        
+        /* Feature Callouts */
+        .feature-callout {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 3;
+        }
+        
+        .callout-1 { top: 10%; left: -20%; animation: callout-float 5s ease-in-out infinite; }
+        .callout-2 { top: 10%; right: -20%; animation: callout-float 5s ease-in-out infinite 1s; }
+        .callout-3 { bottom: 20%; left: -15%; animation: callout-float 5s ease-in-out infinite 2s; }
+        .callout-4 { bottom: 20%; right: -15%; animation: callout-float 5s ease-in-out infinite 3s; }
+        
+        @keyframes callout-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .callout-line {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+        }
+        
+        .callout-2 .callout-line,
+        .callout-4 .callout-line {
+            background: linear-gradient(90deg, transparent, var(--accent-cyan));
+        }
+        
+        .callout-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(10, 10, 15, 0.9);
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            padding: 12px 16px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.1);
+        }
+        
+        .callout-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass-bg);
+            border-radius: 4px;
+        }
+        
+        .callout-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .callout-text strong {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .callout-text span {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+        
+        /* Showcase Stats */
+        .showcase-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .showcase-stat {
+            text-align: center;
+            padding: 24px 32px;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+        
+        .showcase-stat:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .showcase-stat .stat-value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+        
+        .showcase-stat .stat-name {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        @media (max-width: 1200px) {
+            .feature-callout {
+                position: relative;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+                margin: 10px;
+            }
+            
+            .star-product {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .nano-drone-star {
+                max-width: 350px;
+                order: -1;
+            }
+            
+            .orbit-ring {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .showcase-stage {
+                min-height: auto;
+                padding: 40px 0;
+            }
+            
+            .nano-drone-star {
+                max-width: 280px;
+            }
+            
+            .showcase-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .showcase-stat {
+                padding: 16px 24px;
+                flex: 1;
+                min-width: 120px;
+            }
+            
+            .showcase-stat .stat-value {
+                font-size: 1.5rem;
+            }
+            
+            .callout-content {
+                padding: 8px 12px;
+            }
+            
+            .callout-line {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .purehalo-specs {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stat-value {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="icons/logo.png.png" alt="AetherClean">
+                <span>AetherClean</span>
+            </a>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="purehalo.html">PureHalo</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Solo Leveling Style -->
+    <section class="hero-purehalo">
+        <div class="container">
+            <div class="hero-content-pure fade-in">
+                <div class="rank-display">
+                    <span class="rank-icon">⚡</span>
+                    <span class="rank-text">S-Rank Technology</span>
+                </div>
+                <h1>PUREHALO</h1>
+                <p class="hero-subtitle">Air-Purifying Nanocloud System</p>
+                <p class="hero-desc">The future of air purification has awakened. Experience the revolutionary nanocloud technology that transforms polluted environments into pristine sanctuaries.</p>
+                
+                <div class="hero-stats-row">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">99.97%</span>
+                        <span class="hero-stat-label">Purification Rate</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">360°</span>
+                        <span class="hero-stat-label">Coverage</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">20dB</span>
+                        <span class="hero-stat-label">Silent</span>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="purehalo.html" class="btn btn-primary btn-glow">Awaken PUREHALO</a>
+                    <a href="#system" class="btn btn-secondary">View Stats</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Interface Section -->
+    <section class="section system-section" id="system">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="rank-badge">System Features</span>
+                <h2>Nanocloud Protocol</h2>
+                <p>Advanced capabilities unlocked through proprietary technology</p>
+            </div>
+            <div class="system-grid">
+                <div class="system-card fade-in">
+                    <div class="system-card-icon">🔬</div>
+                    <h3>Nano Purification</h3>
+                    <p>Billion-scale nanocloud particles target and neutralize contaminants at the molecular level.</p>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-label">
+                            <span>Efficiency</span>
+                            <span class="stat-bar-value">99.97%</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="width: 99.97%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="system-card fade-in">
+                    <div class="system-card-icon">🧠</div>
+                    <h3>AI Core</h3>
+                    <p>Self-learning algorithms continuously optimize air quality based on environmental conditions.</p>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-label">
+                            <span>Intelligence</span>
+                            <span class="stat-bar-value">Level 5</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="system-card fade-in">
+                    <div class="system-card-icon">🛡️</div>
+                    <h3>Shadow Barrier</h3>
+                    <p>Creates an invisible protective dome that filters incoming air before it reaches you.</p>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar-label">
+                            <span>Range</span>
+                            <span class="stat-bar-value">500 sq ft</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="product-showcase-section">
+        <div class="container">
+            <div class="purehalo-showcase">
+                <div class="purehalo-visual fade-in">
+                    <div class="purehalo-aura"></div>
+                    <div class="purehalo-image-container">
+                        <img src="icons/nano-drone.png" alt="PUREHALO Nanocloud System">
+                    </div>
+                </div>
+                <div class="purehalo-info fade-in">
+                    <span class="rank-badge">Flagship Unit</span>
+                    <h2>The Hunter's Choice</h2>
+                    <p>PUREHALO represents the pinnacle of air purification technology. Like a Shadow Hunter commanding their army, you command billions of nanocloud particles to cleanse your environment.</p>
+                    
+                    <div class="purehalo-specs">
+                        <div class="spec-item">
+                            <span class="spec-icon">⚡</span>
+                            <span class="spec-text"><span class="spec-value">Instant</span>Activation</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-icon">📱</span>
+                            <span class="spec-text"><span class="spec-value">Smart</span>Control</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-icon">🔇</span>
+                            <span class="spec-text"><span class="spec-value">Silent</span>Operation</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-icon">🌟</span>
+                            <span class="spec-text"><span class="spec-value">5 Year</span>Warranty</span>
+                        </div>
+                    </div>
+                    
+                    <a href="purehalo.html" class="btn btn-primary btn-glow">View Full Specs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Star Showcase - Nano Drone Hero -->
+    <section class="star-showcase">
+        <div class="container">
+            <div class="showcase-header fade-in">
+                <span class="rank-badge">Flagship Unit</span>
+                <h2>NANO DRONE</h2>
+                <p class="showcase-subtitle">Air-Purifying Nanocloud System</p>
+            </div>
+            
+            <div class="showcase-stage">
+                <!-- Orbital Rings -->
+                <div class="orbit-ring ring-1"></div>
+                <div class="orbit-ring ring-2"></div>
+                <div class="orbit-ring ring-3"></div>
+                
+                <!-- Particle Effects -->
+                <div class="particles-container">
+                    <div class="particle p1"></div>
+                    <div class="particle p2"></div>
+                    <div class="particle p3"></div>
+                    <div class="particle p4"></div>
+                    <div class="particle p5"></div>
+                    <div class="particle p6"></div>
+                    <div class="particle p7"></div>
+                    <div class="particle p8"></div>
+                </div>
+                
+                <!-- The Star Product -->
+                <div class="star-product fade-in">
+                    <div class="product-halo"></div>
+                    <div class="product-glow-core"></div>
+                    <img src="icons/nano-drone.png" alt="NANO DRONE - Air Purifying Nanocloud System" class="nano-drone-star">
+                    
+                    <!-- Feature Callouts -->
+                    <div class="feature-callout callout-1">
+                        <div class="callout-line"></div>
+                        <div class="callout-content">
+                            <span class="callout-icon">💨</span>
+                            <div class="callout-text">
+                                <strong>Purifies Air</strong>
+                                <span>Removes smoke, dust, pollen</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-callout callout-2">
+                        <div class="callout-line"></div>
+                        <div class="callout-content">
+                            <span class="callout-icon">☁️</span>
+                            <div class="callout-text">
+                                <strong>Nano Cloud Tech</strong>
+                                <span>Billion-scale particles</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-callout callout-3">
+                        <div class="callout-line"></div>
+                        <div class="callout-content">
+                            <span class="callout-icon">🦠</span>
+                            <div class="callout-text">
+                                <strong>Kills Germs</strong>
+                                <span>Bacteria & viruses</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-callout callout-4">
+                        <div class="callout-line"></div>
+                        <div class="callout-content">
+                            <span class="callout-icon">🌱</span>
+                            <div class="callout-text">
+                                <strong>Eco-Friendly</strong>
+                                <span>Safe & sustainable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Stats -->
+                <div class="showcase-stats">
+                    <div class="showcase-stat">
+                        <span class="stat-value">99.9%</span>
+                        <span class="stat-name">Purification</span>
+                    </div>
+                    <div class="showcase-stat">
+                        <span class="stat-value">500</span>
+                        <span class="stat-name">Sq Ft Coverage</span>
+                    </div>
+                    <div class="showcase-stat">
+                        <span class="stat-value">24/7</span>
+                        <span class="stat-name">Monitoring</span>
+                    </div>
+                    <div class="showcase-stat">
+                        <span class="stat-value">0</span>
+                        <span class="stat-name">Emissions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awakening CTA -->
+    <section class="awakening-section">
+        <div class="container">
+            <div class="awakening-content fade-in">
+                <span class="rank-badge">Limited Release</span>
+                <h2>Awaken Your Environment</h2>
+                <p>Join the elite who have already unlocked the power of pure air. The system awaits your command.</p>
+                <div class="hero-buttons">
+                    <a href="contact.html" class="btn btn-primary btn-glow">Request Access</a>
+                    <a href="purehalo.html" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="icons/logo.png.png" alt="AetherClean" style="width: 44px; height: 44px;">
+                        <span>AetherClean</span>
+                    </a>
+                    <p>Pioneering the future of air purification through nanocloud technology. The system has been awakened.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>System</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="purehalo.html">PUREHALO</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Protocol</h4>
+                    <ul>
+                        <li><a href="purehalo.html">Specifications</a></li>
+                        <li><a href="purehalo.html#how-it-works">How It Works</a></li>
+                        <li><a href="contact.html">Request Access</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Help Center</a></li>
+                        <li><a href="contact.html">Technical Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AetherClean Technology. All rights reserved. | The System Has Been Awakened.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

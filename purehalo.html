@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUREHALO | AetherClean Technology</title>
+    <meta name="description" content="PUREHALO - The revolutionary Air-Purifying Nanocloud System from AetherClean Technology.">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* PureHalo Page Specific Styles */
+        .purehalo-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #0d1a33 50%, var(--primary-bg) 100%);
+        }
+        
+        .purehalo-hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, rgba(0, 102, 255, 0.05) 40%, transparent 70%);
+            animation: hero-pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes hero-pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+        }
+        
+        .purehalo-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .product-badge-large {
+            display: inline-block;
+            padding: 12px 28px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50px;
+            font-size: 1rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+        }
+        
+        .purehalo-content h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            text-shadow: 0 0 60px rgba(0, 212, 255, 0.5);
+            background: linear-gradient(135deg, #fff 0%, #00d4ff 50%, #0066ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .purehalo-content .subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            color: var(--accent-cyan);
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+        
+        .purehalo-content .description {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Floating Product Display */
+        .product-display-section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-float-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+        
+        .product-float {
+            position: relative;
+            width: 350px;
+            height: 350px;
+        }
+        
+        .product-float-inner {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 212, 255, 0.4) 0%, rgba(0, 102, 255, 0.2) 40%, rgba(0, 212, 255, 0.1) 70%, transparent 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: float-rotate 8s ease-in-out infinite;
+        }
+        
+        @keyframes float-rotate {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(2deg); }
+            50% { transform: translateY(-10px) rotate(0deg); }
+            75% { transform: translateY(-25px) rotate(-2deg); }
+        }
+        
+        .product-float-icon {
+            font-size: 10rem;
+            filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.8));
+            animation: icon-pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes icon-pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.8)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 60px rgba(0, 212, 255, 1)); }
+        }
+        
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px dashed rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            animation: orbit 20s linear infinite;
+        }
+        
+        .orbit-ring:nth-child(2) {
+            width: 450px;
+            height: 450px;
+            animation-duration: 25s;
+            animation-direction: reverse;
+        }
+        
+        .orbit-ring:nth-child(3) {
+            width: 550px;
+            height: 550px;
+            animation-duration: 30s;
+        }
+        
+        @keyframes orbit {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .orbit-particle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.8);
+        }
+        
+        .orbit-ring:nth-child(2) .orbit-particle {
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .orbit-ring:nth-child(3) .orbit-particle {
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        @media (max-width: 768px) {
+            .product-float {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .product-float-icon {
+                font-size: 6rem;
+            }
+            
+            .orbit-ring:nth-child(2) {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .orbit-ring:nth-child(3) {
+                width: 400px;
+                height: 400px;
+            }
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--primary-bg) 0%, rgba(0, 102, 255, 0.03) 50%, var(--primary-bg) 100%);
+        }
+        
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+        
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+            opacity: 0.3;
+        }
+        
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-glow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 24px;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+            position: relative;
+        }
+        
+        .step-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .step-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 1024px) {
+            .steps-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px 24px;
+            }
+            
+            .steps-container::before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Benefits */
+        .benefits-section {
+            padding: 100px 0;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 48px 36px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-glow);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            z-index: 0;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+        }
+        
+        .benefit-card:hover::before {
+            opacity: 0.05;
+        }
+        
+        .benefit-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .benefit-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            font-size: 3rem;
+            transition: var(--transition-smooth);
+        }
+        
+        .benefit-card:hover .benefit-icon {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        
+        .benefit-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        @media (max-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefit-card {
+                padding: 36px 28px;
+            }
+        }
+        
+        /* City Deployment */
+        .city-section {
+            padding: 140px 0;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--primary-bg) 0%, #0a1525 50%, var(--primary-bg) 100%);
+        }
+        
+        .city-section::before {
+            content: '🏙️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40rem;
+            opacity: 0.03;
+            z-index: 0;
+        }
+        
+        .city-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .city-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .city-content p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        .city-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 60px auto 0;
+        }
+        
+        .city-stat {
+            padding: 32px 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .city-stat-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: var(--gradient-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .city-stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .city-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            
+            .city-stat {
+                padding: 24px 16px;
+            }
+            
+            .city-stat-value {
+                font-size: 1.75rem;
+            }
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(0, 212, 255, 0.05) 50%, rgba(0, 102, 255, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .cta-section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-section p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="icons/logo.png.png" alt="AetherClean">
+                <span>AetherClean</span>
+            </a>
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="purehalo.html" class="active">PureHalo</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="purehalo-hero">
+        <div class="container">
+            <div class="purehalo-content fade-in">
+                <div class="product-badge-large">Revolutionary Technology</div>
+                <h1>PUREHALO</h1>
+                <p class="subtitle">Air-Purifying Nanocloud System</p>
+                <p class="description">Experience the future of air purification. PUREHALO creates an invisible shield of clean air around you, removing pollutants, allergens, and pathogens in real-time using our proprietary nanocloud technology.</p>
+                <div class="hero-cta">
+                    <a href="contact.html" class="btn btn-primary btn-glow">Request a Demo</a>
+                    <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Product Display -->
+    <section class="product-display-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>The PUREHALO Experience</h2>
+                <p>Watch as nanocloud technology transforms your environment</p>
+            </div>
+            <div class="product-float-container fade-in">
+                <div class="product-float">
+                    <div class="product-float-inner">
+                        <div class="product-float-icon">💨</div>
+                    </div>
+                    <div class="orbit-ring">
+                        <div class="orbit-particle"></div>
+                    </div>
+                    <div class="orbit-ring">
+                        <div class="orbit-particle"></div>
+                    </div>
+                    <div class="orbit-ring">
+                        <div class="orbit-particle"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>How It Works</h2>
+                <p>Five revolutionary steps to pure air</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card fade-in">
+                    <div class="step-number">1</div>
+                    <span class="step-icon">📡</span>
+                    <h4>Scan</h4>
+                    <p>AI sensors continuously monitor air quality 360° around the unit</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">2</div>
+                    <span class="step-icon">🔍</span>
+                    <h4>Detect</h4>
+                    <p>Identifies pollutants, allergens, bacteria, and viruses in real-time</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">3</div>
+                    <span class="step-icon">⚡</span>
+                    <h4>Activate</h4>
+                    <p>Nanocloud generators release billions of purifying particles</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">4</div>
+                    <span class="step-icon">🌊</span>
+                    <h4>Release</h4>
+                    <p>Nanoparticles bind to contaminants, neutralizing them instantly</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">5</div>
+                    <span class="step-icon">✨</span>
+                    <h4>Purify</h4>
+                    <p>Clean air circulates back—99.97% of pollutants eliminated</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Why Choose PUREHALO</h2>
+                <p>Beyond purification—experience transformation</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🌬️</div>
+                    <h3>Clean Air</h3>
+                    <p>Removes 99.97% of airborne pollutants including PM2.5, pollen, dust, and smoke. Breathe the difference.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Health Protection</h3>
+                    <p>Neutralizes 99.9% of bacteria and viruses. Protect your family from airborne pathogens year-round.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🧠</div>
+                    <h3>Smart Nano Tech</h3>
+                    <p>AI-powered system learns your environment and optimizes automatically. Full control via mobile app.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- City Deployment -->
+    <section class="city-section">
+        <div class="container">
+            <div class="city-content fade-in">
+                <h2>City-Wide Deployment</h2>
+                <p>PUREHALO technology scales from single rooms to entire metropolitan areas. Our CityPure initiative is already transforming air quality in 50+ cities worldwide, protecting millions of people every day.</p>
+                <a href="contact.html" class="btn btn-primary btn-glow">Partner With Us</a>
+                
+                <div class="city-stats">
+                    <div class="city-stat fade-in">
+                        <span class="city-stat-value">50+</span>
+                        <span class="city-stat-label">Cities Protected</span>
+                    </div>
+                    <div class="city-stat fade-in">
+                        <span class="city-stat-value">10M+</span>
+                        <span class="city-stat-label">People Served</span>
+                    </div>
+                    <div class="city-stat fade-in">
+                        <span class="city-stat-value">85%</span>
+                        <span class="city-stat-label">Pollution Reduced</span>
+                    </div>
+                    <div class="city-stat fade-in">
+                        <span class="city-stat-value">24/7</span>
+                        <span class="city-stat-label">Active Monitoring</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content fade-in">
+                <h2>Ready to Experience Pure Air?</h2>
+                <p>Join the thousands who have transformed their environment with PUREHALO. Request a demo or become a partner today.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary btn-glow">Request Demo</a>
+                    <a href="contact.html" class="btn btn-secondary">Partner With Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="icons/logo.png.png" alt="AetherClean" style="width: 44px; height: 44px;">
+                        <span>AetherClean</span>
+                    </a>
+                    <p>Pioneering the future of air purification technology. Creating cleaner, healthier environments for everyone.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>System</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="purehalo.html">PUREHALO</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Protocol</h4>
+                    <ul>
+                        <li><a href="purehalo.html">Specifications</a></li>
+                        <li><a href="purehalo.html#how-it-works">How It Works</a></li>
+                        <li><a href="contact.html">Request Access</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Help Center</a></li>
+                        <li><a href="contact.html">Technical Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AetherClean Technology. All rights reserved. | The System Has Been Awakened.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
